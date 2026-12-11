@@ -78,12 +78,6 @@ controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
     )
 })
 function コイン初期化 () {
-    コインの位置の配列 = [
-    tiles.getTileLocation(1, 6),
-    tiles.getTileLocation(2, 6),
-    tiles.getTileLocation(3, 6),
-    tiles.getTileLocation(4, 6)
-    ]
     for (let コインの位置 of コインの位置の配列) {
         コイン = sprites.create(img`
             . . . b b . . . 
@@ -206,8 +200,14 @@ controller.left.onEvent(ControllerButtonEvent.Repeated, function () {
     プレイヤー.x += -1
 })
 let コイン: Sprite = null
-let コインの位置の配列: tiles.Location[] = []
 let プレイヤー: Sprite = null
+let コインの位置の配列: tiles.Location[] = []
 タイルマップ初期化()
+コインの位置の配列 = [
+tiles.getTileLocation(1, 6),
+tiles.getTileLocation(2, 6),
+tiles.getTileLocation(3, 6),
+tiles.getTileLocation(4, 6)
+]
 プレイヤー初期化()
 コイン初期化()
